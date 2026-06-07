@@ -1,0 +1,24 @@
+spring:
+  application:
+    name: oracle-spring-pool-lab
+  datasource:
+    driver-class-name: oracle.jdbc.OracleDriver
+    url: ${SPRING_DATASOURCE_URL:jdbc:oracle:thin:@//${ORACLE_DB_HOST:localhost}:${ORACLE_DB_PORT:1521}/${ORACLE_DB_SERVICE:FREEPDB1}}
+    username: ${SPRING_DATASOURCE_USERNAME:${ORACLE_DB_USERNAME:pool_app}}
+    password: ${SPRING_DATASOURCE_PASSWORD:${ORACLE_DB_PASSWORD:change_this_local_demo_password}}
+
+server:
+  port: ${APP_PORT:8080}
+  error:
+    include-message: never
+    include-stacktrace: never
+    include-binding-errors: never
+
+poollab:
+  pool-label: unspecified-pool
+  max-delay-ms: ${MAX_DELAY_MS:5000}
+
+logging:
+  level:
+    root: INFO
+    com.oracle.demo.poollab: INFO

@@ -1,0 +1,12 @@
+poollab:
+  pool-label: ucp-oracle-pool
+
+spring:
+  datasource:
+    ucp:
+      connection-pool-name: ucp-oracle-pool
+      initial-pool-size: ${POOL_MIN_SIZE:2}
+      min-pool-size: ${POOL_MIN_SIZE:2}
+      max-pool-size: ${POOL_MAX_SIZE:5}
+      connection-wait-timeout: ${POOL_WAIT_TIMEOUT_SECONDS:2}
+      validate-connection-on-borrow: true
